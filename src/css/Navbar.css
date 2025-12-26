@@ -1,0 +1,282 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(15, 15, 15, 0.45);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.4s ease;
+}
+
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #332050;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.navbar.is-top::before {
+  opacity: 1;
+}
+
+.navbar-inner {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* separa logo de los links */
+.navbar-logo {
+  margin-right: 40px;
+}
+
+.navbar-logo img {
+  height: 40px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.navbar-logo:hover img {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.navbar-link {
+  position: relative;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  letter-spacing: 0.4px;
+  transition: color 0.3s ease;
+}
+
+.navbar-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: #78c7c9;
+  transition: width 0.3s ease;
+}
+
+.navbar-link:hover {
+  color: white;
+}
+
+.navbar-link:hover::after {
+  width: 100%;
+}
+
+.navbar-cta {
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: rgba(120, 199, 201, 0.15);
+  border: 1px solid rgba(120, 199, 201, 0.4);
+  color: #78c7c9;
+}
+
+.navbar-cta::after {
+  display: none;
+}
+
+.navbar-cta:hover {
+  background: #78c7c9;
+  color: #1d1d1c;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   NAVBAR MOBILE
+========================= */
+
+.navbar-mobile {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #332050;
+  z-index: 1000;
+}
+
+/* CONTENIDO SUPERIOR */
+.navbar-mobile-inner {
+  height: 72px;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.navbar-mobile-logo img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+/* HAMBURGER */
+.hamburger {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 26px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.35s ease;
+}
+
+/* X animation */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* =========================
+   MENÚ DESPLEGABLE
+========================= */
+
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
+
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.mobile-menu a {
+  padding: 16px 0;
+  text-decoration: none;
+  color: #1d1d1c;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 900;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.menu-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .navbar {
+    display: none; /* ocultamos navbar desktop */
+  }
+
+  .navbar-mobile {
+    display: block; /* mostramos navbar mobile */
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 769px) {
+  .navbar {
+    display: flex; /* mostramos navbar desktop */
+  }
+
+  .navbar-mobile {
+    display: none; /* ocultamos navbar mobile */
+  }
+
+  .menu-overlay {
+    display: none; /* overlay solo existe en mobile */
+  }
+}

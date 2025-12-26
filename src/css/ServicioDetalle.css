@@ -1,0 +1,241 @@
+/* ===============================
+   SERVICE DETAIL
+================================ */
+
+.service-detail {
+  background: #f6f6f6;
+}
+
+/* ===== HERO ===== */
+.service-hero {
+  position: relative;
+  min-height: 80vh;
+  overflow: hidden;
+}
+
+.service-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.85)
+  );
+}
+
+.service-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: calc(50px + 80px);
+  padding-left: 20px;
+  padding-right: 20px;
+  color: white;
+}
+
+.service-hero-content h1 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  margin-bottom: 24px;
+}
+
+.service-hero-content p {
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  line-height: 1.7;
+  max-width: 720px;
+}
+
+.hero-back {
+  display: inline-block;
+  margin-top: 36px;
+  margin-bottom: 36px;
+  color: #78c7c9;
+  text-decoration: none;
+}
+
+/* ===============================
+   SLIDER
+================================ */
+
+.service-detail-slider {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #111;
+}
+
+/* fondo desenfocado */
+.slider-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(40px) brightness(0.55);
+  transform: scale(1.2);
+  z-index: 0;
+}
+
+.slider-content {
+  position: relative;
+  z-index: 2;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+/* ===== IMAGEN PRINCIPAL ===== */
+.slider-main {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slider-main img {
+  max-height: 60vh;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  background: #111;
+}
+
+/* ===== NAV CORRECTO ===== */
+
+.slider-nav-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.slider-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: auto;
+
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.45);
+  color: white;
+  font-size: 2.6rem;
+  border: none;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+/* Desktop */
+.slider-nav.prev { left: 300px; transition: all 0.3s ease; }
+.slider-nav.next { right: 300px; transition: all 0.3s ease;}
+
+.slider-nav.prev:hover, .slider-nav.next:hover {
+  background: rgba(0,0,0,0.70);
+}
+
+
+/* ===== THUMBNAILS ===== */
+.slider-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  width: 100%;
+}
+
+.slider-thumb {
+  border: none;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: transparent;
+  opacity: 0.6;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.slider-thumb img {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+}
+
+.slider-thumb:hover {
+  opacity: 1;
+  transform: translateY(-4px);
+}
+
+.slider-thumb.active {
+  opacity: 1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .service-hero {
+  min-height: 60vh;
+}
+
+  .service-hero-content p {
+  font-size: 14px;
+}
+
+  .slider-main img {
+    max-height: 60vh;
+  }
+
+  .slider-content {
+    padding: 80px 20px;
+  }
+
+  .slider-nav.prev { left: 20px; }
+  .slider-nav.next { right: 20px; }
+
+  .slider-nav {
+    width: 48px;
+    height: 48px;
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .slider-nav.prev { top: 300px; }
+  .slider-nav.next { top: 300px; }
+}
