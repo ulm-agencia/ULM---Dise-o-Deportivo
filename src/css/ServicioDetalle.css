@@ -106,7 +106,7 @@
   max-width: 100%;
   width: auto;
   height: auto;
-  border-radius: 14px;
+  /* border-radius: 14px; */
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
   background: #111;
 }
@@ -168,7 +168,7 @@
 .slider-thumb img {
   width: 100%;
   display: block;
-  border-radius: 12px;
+  /* border-radius: 12px; */
 }
 
 .slider-thumb:hover {

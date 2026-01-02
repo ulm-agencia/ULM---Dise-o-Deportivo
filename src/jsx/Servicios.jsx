@@ -16,7 +16,7 @@ function Servicios() {
         </div>
       </div>
 
-      {/* LISTADO */}
+      {/* GRID */}
       <div className="container">
         <div className="services-grid">
           {servicios.map((servicio) => (
@@ -25,13 +25,15 @@ function Servicios() {
               to={`/servicios/${servicio.slug}`}
               className="service-card"
             >
-              <div className="service-image">
-                <img src={servicio.imagen} alt={servicio.nombre} />
-              </div>
+              <img
+                src={servicio.imagen}
+                alt={servicio.nombre}
+                className="service-bg"
+              />
 
-              <div className="service-info">
+              <div className="service-overlay">
                 <h3>{servicio.nombre}</h3>
-                <span className="service-cta">Ver servicio →</span>
+                <span>Ver servicio →</span>
               </div>
             </Link>
           ))}
